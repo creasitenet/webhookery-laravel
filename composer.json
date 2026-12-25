@@ -1,0 +1,54 @@
+{
+    "name": "creasitenet/webhookery-laravel",
+    "description": "Laravel SDK for Webhookery — verify signed deliveries, deduplicate retries and dispatch a typed event.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["webhookery", "webhook", "laravel", "webhooks", "signature", "idempotency"],
+    "homepage": "https://github.com/creasitenet/webhookery-laravel",
+    "authors": [
+        {
+            "name": "Edouard Boissel",
+            "homepage": "https://eboissel.net"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/creasitenet/webhookery-laravel/issues",
+        "source": "https://github.com/creasitenet/webhookery-laravel"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/routing": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^10.5|^11.5|^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Webhookery\\Laravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Webhookery\\Laravel\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webhookery\\Laravel\\WebhookeryServiceProvider"
+            ],
+            "aliases": {
+                "Webhookery": "Webhookery\\Laravel\\Facades\\Webhookery"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
