@@ -43,6 +43,14 @@ WEBHOOKERY_IDEMPOTENCY_STORE=redis
 ```
 
 The secret is the **Signing secret** entered on the destination in Webhookery.
+It is a shared value you choose when adding the destination: Webhookery does
+not generate, prefix or decode it. Its UTF-8 bytes are the HMAC key exactly as
+entered. Use a random value with at least 256 bits of entropy, for example
+`openssl rand -hex 32` (64 hex characters, no quoting needed in `.env`), and
+put the exact same string here. A random password with comparable entropy is
+accepted too; avoid spaces, quotes and shell-special characters. Do not hex-
+or base64-decode the value in your application.
+
 It is required: when it is empty, the route answers `503 not_configured` so a
 misconfiguration is visible instead of silently accepting unsigned requests.
 
